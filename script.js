@@ -15,4 +15,8 @@ function getComputerChoice() {
     }
 }
 
-console.log(getComputerChoice());
+function getHumanChoice() {
+    return prompt("Make your move.");
+}
+
+console.log(getHumanChoice());
