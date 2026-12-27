@@ -1,0 +1,94 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border: 3px solid black;
+    width: 500px;
+}
+
+.divider {
+    border-top: 1px solid black;
+}
+
+.title {
+    align-self: center;
+    font-size: 18px;
+}
+
+.score-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+}
+
+.player-score,
+.computer-score {
+    border: 1px dotted black;
+    height: 100px;
+    width: 100px;
+    font-size: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-divider {
+    font-size: 52px;
+    margin-top: 38px;
+}
+
+.message-container {
+    border: 1px dotted black;
+    padding: 8px;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+button {
+    font-family: monospace;
+    background-color: white;
+    border: 2px solid black;
+    padding: 12px;
+    font-size: 18px;
+    flex: 1;
+}
+
+button:hover {
+    background-color: black;
+    color: white;
+    cursor: pointer;
+}
+
+button:active {
+    background-color: white;
+    color: black;
+}
