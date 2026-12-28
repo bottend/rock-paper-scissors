@@ -1,11 +1,14 @@
 const buttons = document.querySelectorAll("button");
 
 buttons.forEach((button) => {
-    button.addEventListener("click", handleClick);
+    button.addEventListener("click", (event) => {
+        const playerSelection = getPlayerSelection(event);
+        console.log(playerSelection);
+    });
 });
 
-function handleClick(event) {
-    console.log(event.target.textContent);
+function getPlayerSelection(event) {
+    return event.target.textContent;
 }
 
 function getRandomNumber(min, max) {
@@ -17,10 +20,6 @@ function getComputerChoice() {
     let options = ["ROCK", "PAPER", "SCISSORS"];
 
     return options[randomNumber - 1];
-}
-
-function getHumanChoice() {
-    return prompt("Make your move.");
 }
 
 function playGame() {
