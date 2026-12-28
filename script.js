@@ -14,15 +14,9 @@ function getRandomNumber(min, max) {
 
 function getComputerChoice() {
     let randomNumber = getRandomNumber(1, 3);
+    let options = ["ROCK", "PAPER", "SCISSORS"];
 
-    switch(randomNumber) {
-        case 1:
-            return "rock";
-        case 2:
-            return "paper";
-        case 3:
-            return "scissors";
-    }
+    return options[randomNumber - 1];
 }
 
 function getHumanChoice() {
