@@ -1,3 +1,13 @@
+const buttons = document.querySelectorAll("button");
+
+buttons.forEach((button) => {
+    button.addEventListener("click", handleClick);
+});
+
+function handleClick(event) {
+    console.log(event.target.textContent);
+}
+
 function getRandomNumber(min, max) {
     return Math.floor((Math.random() * max) + min);
 }
@@ -67,5 +77,3 @@ function playGame() {
         alert(`You tied with ${humanScore} points!`);
     }
 }
-
-// playGame();
