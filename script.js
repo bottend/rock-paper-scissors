@@ -1,11 +1,13 @@
 const buttons = document.querySelectorAll("button");
+const messageBox = document.querySelector(".message");
 
 buttons.forEach((button) => {
     button.addEventListener("click", (event) => {
         const playerSelection = getPlayerSelection(event);
         const computerSelection = getComputerSelection();
 
-        playRound(playerSelection, computerSelection);
+        const results = playRound(playerSelection, computerSelection);
+        messageBox.textContent = results;
     });
 });
 
@@ -29,20 +31,20 @@ function getComputerSelection() {
 
 function playRound(playerSelection, computerSelection) {
     if (playerSelection === computerSelection) {
-        console.log("It's a TIE!")
+        return "It's a TIE!";
     } else if (
         (playerSelection === "ROCK" && computerSelection === "SCISSORS") ||
         (playerSelection === "PAPER" && computerSelection === "ROCK") ||
         (playerSelection === "SCISSORS" && computerSelection === "PAPER")
     ) {
         playerScore++;
-        console.log(`You WIN! ${playerSelection} ${playerSelection === "SCISSORS" ? "beat" : "beats"} ${computerSelection}!`);
+        return `You WIN! ${playerSelection} ${playerSelection === "SCISSORS" ? "beat" : "beats"} ${computerSelection}!`;
     } else if (
         (computerSelection === "ROCK" && playerSelection === "SCISSORS") ||
         (computerSelection === "PAPER" && playerSelection === "ROCK") ||
         (computerSelection === "SCISSORS" && playerSelection === "PAPER")
     ) {
         computerScore++;
-        console.log(`You LOSE! ${computerSelection} ${computerSelection === "SCISSORS" ? "beat" : "beats"} ${playerSelection}!`);
+        return `You LOSE! ${computerSelection} ${computerSelection === "SCISSORS" ? "beat" : "beats"} ${playerSelection}!`;
     }
 }
