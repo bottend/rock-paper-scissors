@@ -1,5 +1,7 @@
 const buttons = document.querySelectorAll("button");
 const messageBox = document.querySelector(".message");
+const playerScoreDisplay = document.querySelector(".player-score");
+const computerScoreDisplay = document.querySelector(".computer-score");
 
 buttons.forEach((button) => {
     button.addEventListener("click", (event) => {
@@ -8,6 +10,8 @@ buttons.forEach((button) => {
 
         const results = playRound(playerSelection, computerSelection);
         messageBox.textContent = results;
+        playerScoreDisplay.textContent = playerScore;
+        computerScoreDisplay.textContent = computerScore;
     });
 });
 
