@@ -9,7 +9,19 @@ buttons.forEach((button) => {
         const computerSelection = getComputerSelection();
 
         const results = playRound(playerSelection, computerSelection);
-        messageBox.textContent = results;
+
+        if (playerScore === 5) {
+            messageBox.textContent = `You WON the game ${playerScore} to ${computerScore}! Scores have been reset.`;
+            playerScore = 0;
+            computerScore = 0;
+        } else if (computerScore === 5) {
+            messageBox.textContent = `You LOST the game ${computerScore} to ${playerScore}! Scores have been reset.`;
+            playerScore = 0;
+            computerScore = 0;
+        } else {
+            messageBox.textContent = results;
+        }
+
         playerScoreDisplay.textContent = playerScore;
         computerScoreDisplay.textContent = computerScore;
     });
